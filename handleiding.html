@@ -43,6 +43,8 @@
   th{background:var(--hb-navy);color:#fff;text-align:left;padding:8px 10px}
   td{border-bottom:1px solid var(--hb-line);padding:8px 10px;vertical-align:top}
   .tabelwrap{overflow-x:auto}
+  h3.tk{margin:22px 0 8px;font-size:16px;color:var(--hb-navy)}
+  table.termen td:first-child{width:36%;font-weight:600;overflow-wrap:anywhere}
   .voet{margin-top:12px;font-size:13px;color:var(--hb-grijs)}
   a{color:var(--hb-navy)}
 </style>
@@ -169,6 +171,203 @@
       <dt>Tariefklasse</dt>
       <dd>Een code voor de combinatie van premievorm en dekking, bijvoorbeeld ZRG. Je hoeft hier niets mee te doen.</dd>
     </dl>
+    <p style="margin-top:14px">Kijk je in het Excel-bestand? Alle termen daaruit staan bij <a href="#excel">Termen uit het Excel-bestand</a>.</p>
+  </div>
+
+  <div class="card" id="excel">
+    <h2>Termen uit het Excel-bestand</h2>
+    <p>De rekentool is nagebouwd van een Excel-bestand. In dat bestand staan veel afkortingen. Hieronder lees je wat ze betekenen.</p>
+    <p>Je hebt deze lijst alleen nodig als je zelf in het Excel-bestand kijkt. Voor het gebruik van de rekentool hoef je deze woorden niet te kennen.</p>
+    <p>Staat er een <b>*</b> achter een uitleg? Dan staat de volledige naam niet in het Excel-bestand. De uitleg beschrijft dan wat de tabel in de berekening doet.</p>
+
+    <h3 class="tk">Tabblad Invoer: wat je invult</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>Aantal levens (aan_lvs)</td><td>Het aantal verzekerde personen: 1 of 2.</td></tr>
+        <tr><td>Product (la__zr_)</td><td>De premievorm. LA is een premie die elke maand verandert. ZR is een premie die gelijk blijft.</td></tr>
+        <tr><td>vzi</td><td>Afkorting van “verzekering”.</td></tr>
+        <tr><td>Ingangsdatum vzi (ing_dat)</td><td>De datum waarop de verzekering begint.</td></tr>
+        <tr><td>Einddatum vzi (end_dat)</td><td>De datum waarop de verzekering stopt.</td></tr>
+        <tr><td>Verzekerde 1, Verzekerde 2 (vz1, vz2)</td><td>De eerste en de tweede persoon die verzekerd is.</td></tr>
+        <tr><td>Geb.datum (vz1_dat, vz2_dat)</td><td>De geboortedatum van de verzekerde.</td></tr>
+        <tr><td>KBO</td><td>Kapitaal bij overlijden. Dit is het bedrag dat de verzekering uitbetaalt.</td></tr>
+        <tr><td>GKBO (gkb_vz1, gkb_vz2)</td><td>Gelijkblijvend kapitaal bij overlijden. Het bedrag blijft de hele looptijd gelijk.</td></tr>
+        <tr><td>DKBO (dkb_vz1, dkb_vz2)</td><td>Dalend kapitaal bij overlijden. Het bedrag wordt elke maand lager.</td></tr>
+        <tr><td>TKBO</td><td>Totaal kapitaal bij overlijden: het gelijkblijvende en het dalende bedrag samen.</td></tr>
+        <tr><td>Roken (J/N) (rnr_vz1, rnr_vz2)</td><td>Rookt de verzekerde? J is ja, N is nee.</td></tr>
+        <tr><td>R/NR</td><td>Roker of niet-roker.</td></tr>
+        <tr><td>Ann% (ann_pct)</td><td>Het annuïteitspercentage. Dit bepaalt hoe snel een dalend bedrag daalt.</td></tr>
+        <tr><td>pj</td><td>Per jaar.</td></tr>
+        <tr><td>Lineair Dalend: Ann% = 0%</td><td>Vul je 0% in, dan daalt het bedrag elke maand met hetzelfde bedrag.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Tabblad Invoer: wat je terugkrijgt</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>1e premie (Premie 1)</td><td>De premie in de eerste maand.</td></tr>
+        <tr><td>Laatste premie (Premie n(p))</td><td>De premie in de laatste maand waarin de klant betaalt.</td></tr>
+        <tr><td>Premiesom</td><td>Alle maandpremies bij elkaar opgeteld.</td></tr>
+        <tr><td>Info, jj mm</td><td>Extra informatie. De getallen staan in jaren en maanden. “23 06” betekent 23 jaar en 6 maanden.</td></tr>
+        <tr><td>Duur verzekering (Duur vzi)</td><td>Hoe lang de klant verzekerd is.</td></tr>
+        <tr><td>Duur premiebetaling (Duur prmbetaling)</td><td>Hoe lang de klant premie betaalt.</td></tr>
+        <tr><td>Enddat prm, Einddatum premie</td><td>De datum waarop de klant stopt met premie betalen.</td></tr>
+        <tr><td>Inkorting</td><td>Het aantal jaren en maanden dat de klant korter premie betaalt dan de verzekering loopt.</td></tr>
+        <tr><td>Leeftijd vz1, Leeftijd vz2</td><td>De leeftijd van de verzekerde op de ingangsdatum.</td></tr>
+        <tr><td>Dekking</td><td>Laat zien of de berekening met een gelijkblijvend of een dalend bedrag rekent.</td></tr>
+        <tr><td>Output</td><td>De uitkomst: een tabel met per maand de datum, het verzekerde bedrag en de premie.</td></tr>
+        <tr><td>KBO vz1, KBO vz2</td><td>Het verzekerde bedrag van persoon 1 en van persoon 2 in die maand.</td></tr>
+        <tr><td>Eerststervende</td><td>De persoon die als eerste overlijdt. Dan betaalt de verzekering uit en stopt zij.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Tabblad Invoer: hulpvelden en foutmeldingen</h3>
+    <p>Hulpvelden zijn tussenstappen. Excel rekent ze zelf uit. Je vult hier niets in.</p>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>Normalisatie kapitalen</td><td>Excel zet de ingevulde bedragen klaar voor de berekening.</td></tr>
+        <tr><td>D of G?</td><td>Is de dekking dalend (D) of gelijkblijvend (G)?</td></tr>
+        <tr><td>Indien inkort, #mnd inkort</td><td>Het aantal maanden dat de premieduur korter wordt. Het teken # betekent “aantal”.</td></tr>
+        <tr><td>Jrx12+maand</td><td>Een datum als één getal: het jaartal keer 12, plus de maand. Zo kan Excel makkelijk maanden tellen.</td></tr>
+        <tr><td>2e verzekerde toggle</td><td>Een schakelaar: 1 als er een tweede verzekerde is, anders 0.</td></tr>
+        <tr><td>Op peildatum</td><td>De situatie op de ingangsdatum.</td></tr>
+        <tr><td>#mnd, jr, mnd</td><td>Aantal maanden, jaren en maanden.</td></tr>
+        <tr><td>Max leeftijd</td><td>De leeftijd van de oudste verzekerde.</td></tr>
+        <tr><td>Product dekking combinatie, Klasse, Keuze</td><td>De combinatie van premievorm en dekking. Er zijn vier klassen. “Keuze” is de klasse die bij jouw invoer hoort.</td></tr>
+        <tr><td>LAG, LAD, ZRG, ZRD</td><td>De vier klassen. LAG: variabele premie, gelijkblijvend bedrag. LAD: variabele premie, dalend bedrag. ZRG: vaste premie, gelijkblijvend bedrag. ZRD: vaste premie, dalend bedrag.</td></tr>
+        <tr><td>Foutmeldingen</td><td>Hier staat het als de invoer niet klopt.</td></tr>
+        <tr><td>OF DKBO OF GKBO, 1e leven / 2e leven</td><td>Bij deze persoon is een gelijkblijvend én een dalend bedrag ingevuld. Je mag er maar één invullen.</td></tr>
+        <tr><td>OF DKBO OF GKBO, 1/2 levens</td><td>De twee verzekerden hebben niet dezelfde dekking. Dat moet wel.</td></tr>
+        <tr><td>R/NR vz1, R/NR vz2</td><td>Bij Roken staat iets anders dan J of N.</td></tr>
+        <tr><td>Geen foutmeldingen</td><td>De invoer klopt.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">De rekenbladen</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Tabblad</th><th>Wat gebeurt daar?</th></tr></thead>
+      <tbody>
+        <tr><td>Invoer</td><td>Hier vul je de gegevens in en zie je de uitkomst.</td></tr>
+        <tr><td>Reken</td><td>Hier berekent Excel de premie, maand voor maand.</td></tr>
+        <tr><td>Sterfte_x</td><td>De kans dat verzekerde 1 overlijdt, per maand. De letter x staat voor verzekerde 1.</td></tr>
+        <tr><td>Sterfte_y</td><td>De kans dat verzekerde 2 overlijdt, per maand. De letter y staat voor verzekerde 2.</td></tr>
+        <tr><td>Sterfte_xy</td><td>De kans dat één van de twee verzekerden overlijdt. Dit blad is alleen nodig bij 2 levens.</td></tr>
+        <tr><td>INT</td><td>De rente per maand. INT komt van “interest”.</td></tr>
+        <tr><td>EK</td><td>Eerste kosten: de kosten die de verzekeraar maakt bij de start van de verzekering.</td></tr>
+        <tr><td>DK</td><td>Doorlopende kosten: de kosten die de verzekeraar elk jaar maakt.</td></tr>
+        <tr><td>KF</td><td>Kapitaalfactor: een getal dat afhangt van de hoogte van het verzekerde bedrag.</td></tr>
+        <tr><td>Verval</td><td>De kans dat een klant de verzekering eerder stopt.</td></tr>
+        <tr><td>Testset</td><td>Een lijst met 41 voorbeelden om te controleren of het model goed rekent.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">De tabelbladen</h3>
+    <p>Na het lege blad “Tabellen =&gt;” komen de bladen met vaste getallen. De rekenbladen zoeken hun getallen in deze tabellen op.</p>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Tabblad</th><th>Wat staat erin?</th></tr></thead>
+      <tbody>
+        <tr><td>Param</td><td>Parameters: een paar vaste instellingen van het model.</td></tr>
+        <tr><td>Vervalfactor 2 levens x 1 lv</td><td>Bij 2 levens telt de kans op eerder stoppen zwaarder. Dit getal zegt hoeveel.</td></tr>
+        <tr><td>EK pp 2 levens factor (ekf)</td><td>Bij 2 levens zijn de eerste kosten per persoon lager. Dit getal zegt hoeveel. “pp” betekent per persoon.</td></tr>
+        <tr><td>DK pp 2 levens factor (dkf)</td><td>Hetzelfde, maar dan voor de doorlopende kosten.</td></tr>
+        <tr><td>Afronden Kapitaal, Afronden Premie</td><td>Op hoeveel cijfers achter de komma Excel het bedrag en de premie afrondt.</td></tr>
+        <tr><td>GP12, GP13, GP14</td><td>Versies van het tarief. Dit model is GP14. GP komt van “Granulair Prijzen”.</td></tr>
+        <tr><td>Granulair Prijzen</td><td>De premie wordt heel precies per klant berekend, met veel kenmerken zoals leeftijd, roken en bedrag.</td></tr>
+        <tr><td>INT_tab</td><td>De rente per kalenderjaar. “Spotrate pj” is de rente per jaar.</td></tr>
+        <tr><td>EK_tab</td><td>De eerste kosten per leeftijd en per hoogte van het bedrag. “Lft (jr)” is leeftijd in jaren.</td></tr>
+        <tr><td>DK_tab</td><td>De doorlopende kosten per jaar, en de inflatie per jaar. Inflatie betekent dat kosten elk jaar iets stijgen.</td></tr>
+        <tr><td>q_M_NR, q_M_WR, q_V_NR, q_V_WR</td><td>Sterftekansen. De letter q is de kans om in een jaar te overlijden. M is man, V is vrouw. NR is niet-roker, WR is wel roker.</td></tr>
+        <tr><td>AG2022</td><td>De naam van de sterftetafel. Dat is een landelijke tabel met sterftekansen, gemaakt door het Actuarieel Genootschap.</td></tr>
+        <tr><td>RGF_M_NR, RGF_M_WR, RGF_V_NR, RGF_V_WR</td><td>Selectfactoren (in Excel ook SF). Iemand die net is gekeurd, heeft een lagere sterftekans. Deze factor past de sterftekans daarop aan, per polisjaar. *</td></tr>
+        <tr><td>MNF_1lv, MNF_2lv</td><td>Manfactor. Het model rekent niet met het geslacht van de klant, maar met een vaste mix van mannen en vrouwen. Dit getal is het aandeel mannen. Bij 2 levens telt de oudste verzekerde.</td></tr>
+        <tr><td>PDF_LA_G, PDF_LA_D, PDF_ZR_G, PDF_ZR_D</td><td>Een factor per klasse die de sterftekans aanpast, per leeftijd en polisjaar. *</td></tr>
+        <tr><td>KPF</td><td>De tabel met kapitaalfactoren, per bedrag. Het blad KF zoekt hierin.</td></tr>
+        <tr><td>MGN_…</td><td>Margefactoren voor niet-rokers, per klasse. De marge is de opslag van de verzekeraar.</td></tr>
+        <tr><td>MGR_…</td><td>Margefactoren voor rokers, per klasse.</td></tr>
+        <tr><td>VV_LA_G, VV_LA_D, VV_ZR_G, VV_ZR_D</td><td>Vervalpercentages per klasse: het deel van de klanten dat elk jaar eerder stopt.</td></tr>
+        <tr><td>Inkort</td><td>Een tabel die zegt hoeveel korter de premieduur is, bij elke looptijd.</td></tr>
+        <tr><td>Hashtotal</td><td>Controlegetallen. Van elke tabel is alles bij elkaar opgeteld. Verandert iemand een getal in een tabel, dan klopt het controlegetal niet meer.</td></tr>
+        <tr><td>Kalenderjaar, Polisjaar</td><td>Een kalenderjaar is een gewoon jaar, zoals 2027. Een polisjaar telt vanaf de start van de verzekering: jaar 1, jaar 2, enzovoort.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Kolommen op de bladen Sterfte, Verval, EK, DK en KF</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>x, x jaar, x maand (en y)</td><td>De leeftijd van verzekerde 1 (x) of verzekerde 2 (y), in jaren en maanden.</td></tr>
+        <tr><td>n-t</td><td>Het aantal maanden dat de verzekering nog loopt.</td></tr>
+        <tr><td>polismaand, pol jaar</td><td>De hoeveelste maand en het hoeveelste jaar van de verzekering.</td></tr>
+        <tr><td>1e kl jr</td><td>Het eerste kalenderjaar van de verzekering.</td></tr>
+        <tr><td>q man, q vrouw</td><td>De sterftekans voor een man en voor een vrouw.</td></tr>
+        <tr><td>SN, manfactor</td><td>De mix van mannen en vrouwen waarmee het model rekent.</td></tr>
+        <tr><td>qz vz1, Result</td><td>De sterftekans na het mengen van man en vrouw.</td></tr>
+        <tr><td>Selectfactoren, Margefactoren, Kapitaalfactor</td><td>De factoren uit de tabelbladen die bij deze klant horen.</td></tr>
+        <tr><td>KEUZE R/NR</td><td>De factor die hoort bij roker of niet-roker.</td></tr>
+        <tr><td>Actief?</td><td>Loopt de verzekering in deze maand nog? 1 is ja, 0 is nee.</td></tr>
+        <tr><td>qx, qy</td><td>De uiteindelijke sterftekans per maand van verzekerde 1 en 2.</td></tr>
+        <tr><td>px, py</td><td>De kans dat de verzekerde de maand overleeft.</td></tr>
+        <tr><td>Nto gecombineerde sterftekansen/mnd</td><td>De sterftekansen van twee personen samen, per maand.</td></tr>
+        <tr><td>hazard ratio’s/odds (hx, hy, hxy)</td><td>Een andere manier om een kans te schrijven: de kans op overlijden gedeeld door de kans op overleven.</td></tr>
+        <tr><td>Wegingsfactoren (bx, by, bxy)</td><td>Hoe zwaar elk geval meetelt: alleen persoon 1 overlijdt, alleen persoon 2, of allebei.</td></tr>
+        <tr><td>Ontbinding stel, Kz</td><td>De kans dat de verzekering van het stel eindigt doordat iemand overlijdt.</td></tr>
+        <tr><td>Check=1</td><td>Een controle. De uitkomst moet 1 zijn.</td></tr>
+        <tr><td>Vector 1, 2, 3, Vervalfactor, vt</td><td>Tussenstappen voor de vervalkans. vt is de vervalkans in maand t.</td></tr>
+        <tr><td>Polisniveau</td><td>Het geldt voor de hele verzekering, niet per persoon.</td></tr>
+        <tr><td>EK_vz1, EK_vz2, EK_tot</td><td>De eerste kosten voor persoon 1, voor persoon 2 en in totaal.</td></tr>
+        <tr><td>DK nominaal, DK reëel, DK na LB corr</td><td>De doorlopende kosten: zonder inflatie, met inflatie, en na een correctie.</td></tr>
+        <tr><td>Factor 2 lvs, factor mnd</td><td>Het getal voor 2 levens, en het getal om van een jaar naar een maand te rekenen.</td></tr>
+        <tr><td>Tranche, Links, Rechts</td><td>Een tranche is een stuk van het verzekerde bedrag, bijvoorbeeld van € 100.000 tot € 150.000. Links en rechts zijn de onder- en bovengrens.</td></tr>
+        <tr><td>Tot Kap, Historisch Kap</td><td>Het totale verzekerde bedrag.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Kolommen op het blad Reken</h3>
+    <p>Dit is het moeilijkste blad. De letters komen uit de verzekeringswiskunde.</p>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>t</td><td>De maand van de verzekering. De eerste maand is 0.</td></tr>
+        <tr><td>Sterftekans</td><td>De kans dat de verzekerde in deze maand overlijdt.</td></tr>
+        <tr><td>Vervalkans</td><td>De kans dat de klant in deze maand stopt met de verzekering.</td></tr>
+        <tr><td>Intrest</td><td>De rente in deze maand.</td></tr>
+        <tr><td>At</td><td>Een getal dat laat zien wat € 1 uit die maand nu waard is. Geld van later is nu minder waard.</td></tr>
+        <tr><td>lx</td><td>Het deel van de verzekeringen dat aan het begin van de maand nog loopt. Het begint met 1.</td></tr>
+        <tr><td>dx</td><td>Het deel dat in deze maand eindigt door overlijden.</td></tr>
+        <tr><td>vx</td><td>Het deel dat in deze maand eindigt doordat de klant stopt.</td></tr>
+        <tr><td>Dx, Nx</td><td>De waarde van de premiebetaling in deze maand (Dx), en van alle maanden daarna samen (Nx).</td></tr>
+        <tr><td>Cx, Mx</td><td>De waarde van de uitkering in deze maand (Cx), en van alle maanden daarna samen (Mx).</td></tr>
+        <tr><td>cw Baten, cw Lasten</td><td>cw betekent contante waarde: wat geld van later nu waard is. Baten zijn de premies die binnenkomen. Lasten zijn de uitkeringen en kosten.</td></tr>
+        <tr><td>Ax’n</td><td>De waarde van alle verwachte uitkeringen.</td></tr>
+        <tr><td>äxn, äxp</td><td>De waarde van € 1 per maand, zolang de verzekering loopt (äxn) of zolang de klant premie betaalt (äxp).</td></tr>
+        <tr><td>DK x äxn</td><td>De waarde van alle doorlopende kosten.</td></tr>
+        <tr><td>EK /mnd</td><td>De eerste kosten, verdeeld over de maanden.</td></tr>
+        <tr><td>BP</td><td>Bruto premie: de premie inclusief kosten.</td></tr>
+        <tr><td>Recursie ZR, Recursie LA</td><td>Excel rekent maand voor maand door. Elke maand begint met de uitkomst van de maand ervoor. Er is een berekening voor ZR en een voor LA.</td></tr>
+        <tr><td>primo, ultimo</td><td>Het begin en het einde van de maand.</td></tr>
+        <tr><td>St</td><td>Het bedrag dat de verzekeraar in maand t voor deze verzekering opzij heeft staan.</td></tr>
+        <tr><td>Pris ovl</td><td>De risicopremie voor overlijden: het deel van de premie dat in deze maand nodig is voor het risico van overlijden.</td></tr>
+        <tr><td>Pris afk</td><td>Het deel dat hoort bij klanten die eerder stoppen. *</td></tr>
+        <tr><td>Controle (m/z 0)</td><td>Een controle. De uitkomst moet 0 zijn. Dan klopt de berekening.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Tabblad Testset</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Term in Excel</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>nr</td><td>Het nummer van het voorbeeld.</td></tr>
+        <tr><td>calc 0/1</td><td>Moet Excel dit voorbeeld uitrekenen? 1 is ja, 0 is nee.</td></tr>
+        <tr><td>Done, gedaan, te gaan, totaal</td><td>Hoe ver Excel is met het uitrekenen van de voorbeelden.</td></tr>
+        <tr><td>Draaimoment</td><td>De datum en tijd waarop het voorbeeld is uitgerekend.</td></tr>
+        <tr><td>Naam</td><td>De naam van het Excel-bestand.</td></tr>
+        <tr><td>Mini, Tell, Maxi Excelrij</td><td>De eerste rij, de rij waar Excel nu is, en de laatste rij van de voorbeelden.</td></tr>
+        <tr><td>rec/u, records / uur, Speed</td><td>Hoe snel Excel rekent: het aantal voorbeelden per uur.</td></tr>
+      </tbody>
+    </table></div>
   </div>
 
   <div class="card">
@@ -187,10 +386,48 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>Controleren of de tool goed rekent</h2>
-    <p>Onderaan de rekentool staat de link <span class="knopnaam">Zelftest (41 modelcases)</span>. Klik daarop.</p>
-    <p>De tool rekent dan 41 voorbeelden na. Zie je “41/41 identiek aan Excel”? Dan rekent de tool goed. Zie je iets anders? Gebruik de tool dan niet en meld het.</p>
+  <div class="card" id="aanvraag">
+    <h2>Een aanvraag doorsturen</h2>
+    <p>Na een berekening zie je onder de uitkomst het blok <span class="knopnaam">Aanvraag doorsturen</span>. Hiermee stuur je de berekening per e-mail door naar jos.van.driesum@blinqx.tech.</p>
+    <ol>
+      <li>Bereken eerst de premie.</li>
+      <li>Vul je naam en je e-mailadres in. Deze twee vakken zijn verplicht.</li>
+      <li>Vul als je wilt ook je kantoor, je telefoonnummer, een klantreferentie en een opmerking in.</li>
+      <li>Onder de knoppen zie je de tekst van de aanvraag. Controleer of alles klopt.</li>
+      <li>Klik op <span class="knopnaam">Open e-mail met aanvraag</span>. Je e-mailprogramma opent met een bericht dat al is ingevuld.</li>
+      <li>Klik in je e-mailprogramma op Verzenden. Pas dan is de aanvraag verstuurd. Jij krijgt zelf een kopie.</li>
+    </ol>
+    <p>Opent je e-mailprogramma niet? Klik dan op <span class="knopnaam">Kopieer tekst</span>. Plak de tekst in een nieuwe e-mail en stuur die naar het adres hierboven.</p>
+    <p><b>Let op de privacy van de klant.</b> Gebruik een dossiernummer en geen naam of BSN. E-mail is niet beveiligd. De tool zelf bewaart niets.</p>
+  </div>
+
+  <div class="card" id="testcases">
+    <h2>De 41 testcases</h2>
+    <p>Hoe weet je of de tool goed rekent? Daarvoor zijn er 41 testcases. Een testcase is een voorbeeld met een klant die niet echt bestaat. Van elk voorbeeld is bekend welke premie het Excel-bestand uitrekent.</p>
+    <p>Onderaan de rekentool staat de link <span class="knopnaam">Zelftest: toon de 41 testcases</span>. Klik daarop. De tool rekent dan alle 41 voorbeelden opnieuw uit en laat ze in een tabel zien.</p>
+    <p>De voorbeelden zijn met opzet heel verschillend: jong en oud, roker en niet-roker, 1 en 2 levens, een laag en een hoog bedrag, een korte en een lange looptijd. Zo wordt elk onderdeel van de berekening getest.</p>
+
+    <h3 class="tk">Wat staat er in de tabel?</h3>
+    <div class="tabelwrap"><table class="termen">
+      <thead><tr><th>Kolom</th><th>Wat betekent het?</th></tr></thead>
+      <tbody>
+        <tr><td>Nr</td><td>Het nummer van het voorbeeld, van 1 tot en met 41.</td></tr>
+        <tr><td>Levens</td><td>Het aantal verzekerden: 1 of 2.</td></tr>
+        <tr><td>Premie</td><td>De premievorm. ZR is een vaste premie. LA is een premie die elke maand verandert.</td></tr>
+        <tr><td>Looptijd</td><td>De maand waarin de verzekering begint en de maand waarin zij stopt.</td></tr>
+        <tr><td>Verzekerde 1 en 2</td><td>De geboortedatum, het verzekerde bedrag en of de persoon rookt. De letter G betekent een gelijkblijvend bedrag. De letter D betekent een dalend bedrag. Staat er een streepje? Dan is er geen tweede verzekerde.</td></tr>
+        <tr><td>Ann%</td><td>Het annuïteitspercentage. Dit staat er alleen bij een dalend bedrag.</td></tr>
+        <tr><td>1e premie Excel / tool</td><td>De premie in de eerste maand. Eerst de uitkomst van Excel, daarna de uitkomst van de tool.</td></tr>
+        <tr><td>Laatste premie Excel / tool</td><td>De premie in de laatste maand waarin de klant betaalt.</td></tr>
+        <tr><td>Premiesom Excel / tool</td><td>Alle maandpremies bij elkaar opgeteld.</td></tr>
+        <tr><td>Uitkomst</td><td>“Gelijk” betekent: de tool en Excel komen op dezelfde bedragen uit. “Afwijking” betekent: er is een verschil.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tk">Wanneer is het goed?</h3>
+    <p>Boven de tabel staat het resultaat. Zie je “41/41 identiek aan Excel”? Dan rekent de tool precies zoals het Excel-bestand.</p>
+    <p>Zie je bij een voorbeeld “Afwijking”? Gebruik de tool dan niet en meld het.</p>
+    <p><b>Goed om te weten:</b> de test laat zien dat de tool hetzelfde rekent als het Excel-bestand. De test laat niet zien of het Excel-bestand nog het nieuwste tarief van de verzekeraar is.</p>
   </div>
 
   <div class="let">

@@ -30,6 +30,11 @@
   .badge{background:var(--hb-orange);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
   .grid{display:grid;grid-template-columns:400px 1fr;gap:16px;margin-top:16px;align-items:start}
   @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .grid>*,.rij>*{min-width:0}
+  #testTabel td,#testTabel th{white-space:nowrap}
+  #testKaart .hint{margin-top:8px}
+  .seg{flex-wrap:wrap}
+  @media(max-width:480px){.rij{grid-template-columns:1fr}}
   .card{background:var(--hb-card);border:1px solid var(--hb-line);border-radius:10px;padding:16px 18px}
   .card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--hb-navy);font-weight:700;border-bottom:2px solid var(--hb-orange);padding-bottom:6px}
   label{display:block;font-size:12px;color:var(--hb-grijs);margin-bottom:3px;font-weight:600}
@@ -162,6 +167,39 @@
     </div>
   </div>
 
+  <div class="card" id="aanvraagKaart" style="display:none;margin-top:16px">
+    <h2>Aanvraag doorsturen</h2>
+    <p style="margin:0 0 12px">Wil je deze berekening als aanvraag doorsturen? Vul je gegevens in. De aanvraag gaat per e-mail naar <b>jos.van.driesum@blinqx.tech</b>. Je e-mailprogramma opent met een ingevuld bericht. Jij verstuurt het bericht zelf.</p>
+    <div class="rij">
+      <div><label for="avNaam">Naam adviseur *</label><input type="text" id="avNaam" autocomplete="name"></div>
+      <div><label for="avKantoor">Kantoor</label><input type="text" id="avKantoor" autocomplete="organization"></div>
+    </div>
+    <div class="rij">
+      <div><label for="avMail">E-mailadres adviseur *</label><input type="text" id="avMail" inputmode="email" autocomplete="email"></div>
+      <div><label for="avTel">Telefoonnummer</label><input type="text" id="avTel" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <div class="rij">
+      <div><label for="avRef">Klantreferentie of dossiernummer</label><input type="text" id="avRef"></div>
+      <div><label for="avOpm">Opmerking</label><input type="text" id="avOpm"></div>
+    </div>
+    <div class="hint" style="margin-bottom:12px">Gebruik een dossiernummer en geen naam of BSN van de klant. E-mail is niet beveiligd. De tool slaat niets op.</div>
+    <div id="avMelding"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="knop" id="btnAanvraag" style="width:auto;margin:0">Open e-mail met aanvraag</button>
+      <button class="knop2" id="btnKopieer">Kopieer tekst</button>
+      <span id="avStatus" class="hint" style="margin:0"></span>
+    </div>
+    <div class="tabelbox" id="avVoorbeeldBox" style="display:none;max-height:260px"><pre id="avVoorbeeld" style="margin:0;padding:12px;font-size:12.5px;white-space:pre-wrap;font-family:inherit"></pre></div>
+  </div>
+
+  <div class="card" id="testKaart" style="display:none;margin-top:16px">
+    <h2>Zelftest: 41 testcases</h2>
+    <p style="margin:0 0 8px">Elke regel is één voorbeeld uit het Excel-bestand. De tool rekent het voorbeeld opnieuw uit. Daarna vergelijkt de tool zijn uitkomst met de uitkomst van Excel. Zijn de bedragen gelijk? Dan staat er “Gelijk”.</p>
+    <p style="margin:0 0 8px" id="testSamenvatting"></p>
+    <div class="tabelbox" style="max-height:520px"><table class="mnd" id="testTabel"></table></div>
+    <div class="hint">G = gelijkblijvend bedrag · D = dalend bedrag · ZR = vaste premie · LA = variabele premie · Ann% = annuïteitspercentage bij een dalend bedrag. Uitleg per kolom staat in de <a href="handleiding.html#testcases" style="color:var(--hb-navy)">handleiding</a>.</div>
+  </div>
+
   <div class="disclaimer">
     <b>Compliance (AFM):</b> deze tool reproduceert het Achmea GP14-tariefmodel (grondslagen v025) en geeft een
     <b>indicatieve</b> premieberekening. Hieraan kunnen geen rechten worden ontleend; de door de verzekeraar
@@ -172,7 +210,7 @@
 
   <div class="voet">
     <span>Model: BX_GP14_Achmea_v025 · 1-op-1 formule-port, incl. sterfte-, verval-, kosten- en margetabellen</span>
-    <span><a href="#" id="zelftest" style="color:var(--hb-navy)">Zelftest (41 modelcases)</a> · <span id="zelftestRes"></span></span>
+    <span><a href="#" id="zelftest" style="color:var(--hb-navy)">Zelftest: toon de 41 testcases</a> · <span id="zelftestRes"></span></span>
   </div>
 </div>
 
@@ -762,6 +800,8 @@ const GP14_TESTSET = [{"nr": 1,"aan_lvs": 1,"la_zr": "LA","end_dat": 56005.0,"in
     html += '</tbody></table></div>';
     uit.innerHTML = html;
     document.getElementById('btnPrint').addEventListener('click', druk);
+    document.getElementById('aanvraagKaart').style.display='';
+    vulVoorbeeld();
   }
 
   function grafiek(r){
@@ -830,23 +870,134 @@ const GP14_TESTSET = [{"nr": 1,"aan_lvs": 1,"la_zr": "LA","end_dat": 56005.0,"in
 
   document.getElementById('btnCalc').addEventListener('click', bereken);
 
-  // Zelftest: 41 cases uit de Testset van het originele werkboek
-  document.getElementById('zelftest').addEventListener('click', function(e){
-    e.preventDefault();
-    const out = document.getElementById('zelftestRes');
-    let ok=0, tot=GP14_TESTSET.length;
-    for(const t of GP14_TESTSET){
-      const dp = s => GP14.fromSerial(s);
+  // ---------- Aanvraag doorsturen (mailto, geen opslag) ----------
+  const AANVRAAG_ADRES = 'jos.van.driesum@blinqx.tech';
+  const dmj = d => String(d.d).padStart(2,'0')+'-'+String(d.m).padStart(2,'0')+'-'+d.y;
+  const mj = d => String(d.m).padStart(2,'0')+'-'+d.y;
+  const val = id => document.getElementById(id).value.trim();
+  function aanvraagTekst(){
+    if(!laatste) return '';
+    const {res:r, input:i} = laatste;
+    const vz = (n, v) => {
+      const dal = v.dkbo>0;
+      return 'Verzekerde '+n+': geboren '+dmj(v.geb)+', '+(v.roken==='N'?'niet-roker':'roker')+', '
+        +(dal?'dalend':'gelijkblijvend')+' kapitaal '+euro0(dal?v.dkbo:v.gkbo);
+    };
+    const dalend = r.dekking==='DKBO';
+    const regels = [
+      'Aanvraag ORV — Achmea GP14 (grondslagen v025)',
+      '',
+      'ADVISEUR',
+      'Naam: '+val('avNaam'),
+      'Kantoor: '+(val('avKantoor')||'-'),
+      'E-mail: '+val('avMail'),
+      'Telefoon: '+(val('avTel')||'-'),
+      'Klantreferentie: '+(val('avRef')||'-'),
+      'Opmerking: '+(val('avOpm')||'-'),
+      '',
+      'BEREKENING',
+      'Aantal levens: '+i.aan_lvs,
+      'Premievorm: '+(i.product==='ZR'?'ZR · gelijkblijvende premie':'LA · variabele premie'),
+      'Looptijd: '+mj(i.ing)+' t/m '+mj(i.end),
+      vz(1, i.vz1),
+    ];
+    if(i.aan_lvs===2) regels.push(vz(2, i.vz2));
+    if(dalend) regels.push('Annuïteitspercentage: '+fmtE2.format(i.ann_pct*100)+'%');
+    regels.push(
+      'Dekking / tariefklasse: '+r.dekking+' · '+r.klasse,
+      'Eerste maandpremie: '+euro2(r.premie1),
+      'Laatste maandpremie: '+euro2(r.premieN),
+      'Premiesom: '+euro2(r.premiesom),
+      'Duur premiebetaling: '+Math.trunc(r.premieduurM/12)+' jr '+(r.premieduurM%12)+' mnd',
+      '',
+      'Let op: dit is een indicatieve berekening en geen offerte. De offerte en polis van de verzekeraar zijn leidend.'
+    );
+    return regels.join('\n');
+  }
+  function vulVoorbeeld(){
+    document.getElementById('avVoorbeeld').textContent = aanvraagTekst();
+    document.getElementById('avVoorbeeldBox').style.display = '';
+    document.getElementById('avStatus').textContent = '';
+  }
+  function aanvraagKlopt(){
+    const m = [];
+    if(!laatste) m.push('Bereken eerst de premie.');
+    if(!val('avNaam')) m.push('Vul de naam van de adviseur in.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('avMail'))) m.push('Vul een geldig e-mailadres in.');
+    document.getElementById('avMelding').innerHTML = m.map(x=>'<div class="fout">'+x+'</div>').join('');
+    return m.length===0;
+  }
+  ['avNaam','avKantoor','avMail','avTel','avRef','avOpm'].forEach(id=>
+    document.getElementById(id).addEventListener('input', ()=>{ if(laatste) vulVoorbeeld(); }));
+  document.getElementById('btnAanvraag').addEventListener('click', function(){
+    if(!aanvraagKlopt()) return;
+    vulVoorbeeld();
+    const ref = val('avRef');
+    const onderwerp = 'Aanvraag ORV Achmea GP14'+(ref?' — '+ref:'');
+    const a = document.createElement('a');
+    a.href = 'mailto:'+AANVRAAG_ADRES+'?cc='+encodeURIComponent(val('avMail'))
+           +'&subject='+encodeURIComponent(onderwerp)+'&body='+encodeURIComponent(aanvraagTekst());
+    document.body.appendChild(a); a.click(); a.remove();
+    document.getElementById('avStatus').textContent = 'Je e-mailprogramma opent. Gebeurt er niets? Kopieer dan de tekst en mail die naar '+AANVRAAG_ADRES+'.';
+  });
+  document.getElementById('btnKopieer').addEventListener('click', async function(){
+    if(!aanvraagKlopt()) return;
+    vulVoorbeeld();
+    const st = document.getElementById('avStatus');
+    try { await navigator.clipboard.writeText(aanvraagTekst()); st.textContent = 'Tekst gekopieerd. Plak de tekst in een e-mail aan '+AANVRAAG_ADRES+'.'; }
+    catch(e){ st.textContent = 'Kopiëren lukt niet. Selecteer de tekst hieronder en kopieer die zelf.'; }
+  });
+
+  // ---------- Zelftest: 41 cases uit de Testset van het originele werkboek ----------
+  function draaiTests(){
+    const dp = s => GP14.fromSerial(s);
+    return GP14_TESTSET.map(t=>{
       const r = GP14.calcGP14({
         aan_lvs:t.aan_lvs, product:t.la_zr, end:dp(t.end_dat), ing:dp(t.ing_dat),
         vz1:{geb:dp(t.vz1_dat), gkbo:t.gkb_vz1, dkbo:t.dkb_vz1, roken:t.rnr_vz1},
         vz2:{geb:dp(t.vz2_dat), gkbo:t.gkb_vz2, dkbo:t.dkb_vz2, roken:t.rnr_vz2},
         ann_pct:t.ann_pct,
       }, D);
-      if(!r.error && Math.abs(r.premie1-t.exp_p1)<0.005 && Math.abs(r.premieN-t.exp_pn)<0.005 && Math.abs(r.premiesom-t.exp_som)<0.02) ok++;
+      const ok = !r.error && Math.abs(r.premie1-t.exp_p1)<0.005 && Math.abs(r.premieN-t.exp_pn)<0.005 && Math.abs(r.premiesom-t.exp_som)<0.02;
+      return {t, r, ok};
+    });
+  }
+  function toonTests(uitk){
+    const dp = s => GP14.fromSerial(s);
+    const vz = (geb, g, d, rook) => {
+      const dal = d>0;
+      return dmj(dp(geb))+'<br>'+euro0(dal?d:g)+' '+(dal?'D':'G')+' · '+(rook==='N'?'niet-roker':'roker');
+    };
+    let h = '<thead><tr><th>Nr</th><th>Levens</th><th>Premie</th><th>Looptijd</th><th>Verzekerde 1</th><th>Verzekerde 2</th><th>Ann%</th>'
+          + '<th>1e premie Excel</th><th>1e premie tool</th><th>Laatste premie Excel</th><th>Laatste premie tool</th>'
+          + '<th>Premiesom Excel</th><th>Premiesom tool</th><th>Uitkomst</th></tr></thead><tbody>';
+    for(const {t, r, ok} of uitk){
+      const dal = (t.dkb_vz1 + (t.aan_lvs===2 ? t.dkb_vz2 : 0)) > 0;
+      const f = v => r.error ? 'fout' : euro2(v);
+      h += '<tr><td>'+t.nr+'</td><td>'+t.aan_lvs+'</td><td>'+t.la_zr+'</td>'
+        + '<td>'+mj(dp(t.ing_dat))+'<br>t/m '+mj(dp(t.end_dat))+'</td>'
+        + '<td>'+vz(t.vz1_dat,t.gkb_vz1,t.dkb_vz1,t.rnr_vz1)+'</td>'
+        + '<td>'+(t.aan_lvs===2 ? vz(t.vz2_dat,t.gkb_vz2,t.dkb_vz2,t.rnr_vz2) : '–')+'</td>'
+        + '<td>'+(dal ? fmtE2.format(t.ann_pct*100)+'%' : '–')+'</td>'
+        + '<td>'+euro2(t.exp_p1)+'</td><td>'+f(r.premie1)+'</td>'
+        + '<td>'+euro2(t.exp_pn)+'</td><td>'+f(r.premieN)+'</td>'
+        + '<td>'+euro2(t.exp_som)+'</td><td>'+f(r.premiesom)+'</td>'
+        + '<td>'+(ok ? '<span class="ok">Gelijk</span>' : '<b style="color:var(--hb-rood)">Afwijking</b>')+'</td></tr>';
     }
-    out.innerHTML = ok===tot ? '<span class="ok">'+ok+'/'+tot+' identiek aan Excel</span>'
-                             : '<span style="color:var(--hb-rood)">'+ok+'/'+tot+' — afwijking!</span>';
+    document.getElementById('testTabel').innerHTML = h + '</tbody>';
+  }
+  document.getElementById('zelftest').addEventListener('click', function(e){
+    e.preventDefault();
+    const uitk = draaiTests();
+    const ok = uitk.filter(u=>u.ok).length, tot = uitk.length;
+    const tekst = ok===tot ? '<span class="ok">'+ok+'/'+tot+' identiek aan Excel</span>'
+                           : '<span style="color:var(--hb-rood)">'+ok+'/'+tot+' — afwijking!</span>';
+    document.getElementById('zelftestRes').innerHTML = tekst;
+    document.getElementById('testSamenvatting').innerHTML = '<b>Resultaat:</b> '+tekst;
+    toonTests(uitk);
+    const k = document.getElementById('testKaart');
+    k.style.display = '';
+    k.scrollIntoView({behavior:'smooth', block:'start'});
   });
 })();
 </script>
