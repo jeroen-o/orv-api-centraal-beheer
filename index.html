@@ -32,6 +32,7 @@
   @media(max-width:900px){.grid{grid-template-columns:1fr}}
   .grid>*,.rij>*{min-width:0}
   #testTabel td,#testTabel th{white-space:nowrap}
+  #testTabel tr.gekozen td{background:#fff3dc;border-top:2px solid var(--hb-orange);border-bottom:2px solid var(--hb-orange)}
   #testKaart .hint{margin-top:8px}
   .seg{flex-wrap:wrap}
   @media(max-width:480px){.rij{grid-template-columns:1fr}}
@@ -197,7 +198,7 @@
     <p style="margin:0 0 8px">Elke regel is één voorbeeld uit het Excel-bestand. De tool rekent het voorbeeld opnieuw uit. Daarna vergelijkt de tool zijn uitkomst met de uitkomst van Excel. Zijn de bedragen gelijk? Dan staat er “Gelijk”.</p>
     <p style="margin:0 0 8px" id="testSamenvatting"></p>
     <div class="tabelbox" style="max-height:520px"><table class="mnd" id="testTabel"></table></div>
-    <div class="hint">G = gelijkblijvend bedrag · D = dalend bedrag · ZR = vaste premie · LA = variabele premie · Ann% = annuïteitspercentage bij een dalend bedrag. Uitleg per kolom staat in de <a href="handleiding.html#testcases" style="color:var(--hb-navy)">handleiding</a>.</div>
+    <div class="hint">G = gelijkblijvend bedrag · D = dalend bedrag · ZR = vaste premie · LA = variabele premie · Ann% = annuïteitspercentage bij een dalend bedrag. Uitleg per kolom staat in de <a href="handleiding.html#testcases" style="color:var(--hb-navy)">handleiding</a>. Elke testcase heeft een eigen adres: klik op het nummer en kopieer het adres uit de adresbalk.</div>
   </div>
 
   <div class="card" id="beheerKaart" style="display:none;margin-top:16px">
@@ -1110,7 +1111,7 @@ const GP14_TESTSET = [{"nr": 1,"aan_lvs": 1,"la_zr": "LA","end_dat": 56005.0,"in
     for(const {t, r, ok} of uitk){
       const dal = (t.dkb_vz1 + (t.aan_lvs===2 ? t.dkb_vz2 : 0)) > 0;
       const f = v => r.error ? 'fout' : euro2(v);
-      h += '<tr><td>'+t.nr+'</td><td>'+t.aan_lvs+'</td><td>'+t.la_zr+'</td>'
+      h += '<tr id="test-'+t.nr+'"><td><a href="#test-'+t.nr+'" style="color:var(--hb-navy);font-weight:700" title="Link naar testcase '+t.nr+'">'+t.nr+'</a></td><td>'+t.aan_lvs+'</td><td>'+t.la_zr+'</td>'
         + '<td>'+mj(dp(t.ing_dat))+'<br>t/m '+mj(dp(t.end_dat))+'</td>'
         + '<td>'+vz(t.vz1_dat,t.gkb_vz1,t.dkb_vz1,t.rnr_vz1)+'</td>'
         + '<td>'+(t.aan_lvs===2 ? vz(t.vz2_dat,t.gkb_vz2,t.dkb_vz2,t.rnr_vz2) : '–')+'</td>'
@@ -1122,8 +1123,8 @@ const GP14_TESTSET = [{"nr": 1,"aan_lvs": 1,"la_zr": "LA","end_dat": 56005.0,"in
     }
     document.getElementById('testTabel').innerHTML = h + '</tbody>';
   }
-  document.getElementById('zelftest').addEventListener('click', function(e){
-    e.preventDefault();
+  // Elke testcase heeft een eigen adres: #zelftest toont alle testcases, #test-12 springt naar testcase 12.
+  function toonZelftest(nr){
     const uitk = draaiTests();
     const ok = uitk.filter(u=>u.ok).length, tot = uitk.length;
     const tekst = ok===tot ? '<span class="ok">'+ok+'/'+tot+' identiek aan Excel</span>'
@@ -1133,8 +1134,24 @@ const GP14_TESTSET = [{"nr": 1,"aan_lvs": 1,"la_zr": "LA","end_dat": 56005.0,"in
     toonTests(uitk);
     const k = document.getElementById('testKaart');
     k.style.display = '';
-    k.scrollIntoView({behavior:'smooth', block:'start'});
+    const rij = nr ? document.getElementById('test-'+nr) : null;
+    if(rij){
+      rij.classList.add('gekozen');
+      rij.scrollIntoView({block:'center'});
+    } else {
+      k.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  function volgHash(){
+    const m = /^#(?:zelftest|test-(\d+))$/.exec(location.hash);
+    if(m) toonZelftest(m[1] ? +m[1] : 0);
+  }
+  document.getElementById('zelftest').addEventListener('click', function(e){
+    e.preventDefault();
+    if(location.hash === '#zelftest') toonZelftest(0); else location.hash = 'zelftest';
   });
+  addEventListener('hashchange', volgHash);
+  volgHash();
 
   // ---------- Tarief bijwerken met een Excel-bestand ----------
   let nieuw = null; // {raw, tests, naam, D}
