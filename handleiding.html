@@ -43,6 +43,8 @@
   th{background:var(--hb-navy);color:#fff;text-align:left;padding:8px 10px}
   td{border-bottom:1px solid var(--hb-line);padding:8px 10px;vertical-align:top}
   .tabelwrap{overflow-x:auto}
+  @media(max-width:600px){.knopnaam{white-space:normal}}
+  p,li,dd{overflow-wrap:anywhere}
   h3.tk{margin:22px 0 8px;font-size:16px;color:var(--hb-navy)}
   table.termen td:first-child{width:36%;font-weight:600;overflow-wrap:anywhere}
   .voet{margin-top:12px;font-size:13px;color:var(--hb-grijs)}
@@ -64,6 +66,7 @@
     <p>Met de rekentool bereken je wat een overlijdensrisicoverzekering per maand kost. De afkorting hiervoor is ORV.</p>
     <p>Een ORV betaalt een bedrag uit als de verzekerde overlijdt. De klant betaalt daarvoor elke maand een bedrag. Dat bedrag heet de <b>premie</b>.</p>
     <p>De tool rekent met het tarief van Achmea (model GP14, versie v025). Je hoeft niets te installeren. Je vult de gegevens in en je ziet direct de premie.</p>
+    <p>Wil je weten hoe de tool rekent? Lees dan <a href="berekening.html">Zo werkt de berekening</a>.</p>
   </div>
 
   <div class="card">
@@ -386,6 +389,33 @@
     </div>
   </div>
 
+  <div class="card" id="bijwerken">
+    <h2>Het tarief bijwerken met een nieuw Excel-bestand</h2>
+    <p>Past de verzekeraar het tarief aan? Dan krijg je een nieuw Excel-bestand. Met dat bestand werk je de rekentool bij. Je hoeft daarvoor niet te kunnen programmeren.</p>
+    <h3 class="tk">Stap 1: het nieuwe bestand testen</h3>
+    <ol>
+      <li>Open de rekentool. Klik helemaal onderaan op <span class="knopnaam">Tarief bijwerken</span>.</li>
+      <li>Kies het nieuwe Excel-bestand. Het bestand blijft op je eigen computer.</li>
+      <li>De tool leest de tabellen en rekent de testcases uit het bestand na. Dit duurt een paar seconden.</li>
+      <li>Zie je “Alle testcases uit het bestand kloppen”? Dan kun je verder. Vul de naam van de versie in, bijvoorbeeld v026.</li>
+    </ol>
+    <p>Zie je een rode melding? Dan zijn in het nieuwe bestand ook formules veranderd, of het bestand is anders opgebouwd. De tool neemt het tarief dan niet over. Vraag hulp aan de beheerder van de tool.</p>
+    <h3 class="tk">Stap 2: kiezen wat je wilt</h3>
+    <ul>
+      <li><span class="knopnaam">Gebruik dit tarief nu</span>: de tool rekent direct met het nieuwe tarief. Dit geldt alleen op jouw scherm, tot je de pagina sluit. Handig om het nieuwe tarief eerst te bekijken.</li>
+      <li><span class="knopnaam">Download bijgewerkte rekentool</span> en <span class="knopnaam">Download bijgewerkte rekenbibliotheek</span>: je krijgt twee bestanden met het nieuwe tarief erin: index.html en orv-gp14.js.</li>
+    </ul>
+    <h3 class="tk">Stap 3: de site bijwerken voor iedereen</h3>
+    <ol>
+      <li>Ga naar de map van de site op GitHub en log in.</li>
+      <li>Klik op <span class="knopnaam">Add file</span> en daarna op <span class="knopnaam">Upload files</span>.</li>
+      <li>Sleep de twee gedownloade bestanden in het venster. Ze vervangen de oude bestanden.</li>
+      <li>Klik op <span class="knopnaam">Commit changes</span>. Na een paar minuten staat het nieuwe tarief op de site.</li>
+      <li>Open de site en klik onderaan op de zelftest. Staat er de nieuwe versie en kloppen alle testcases? Dan is het gelukt.</li>
+    </ol>
+    <p><b>Let op:</b> zet het Excel-bestand zelf niet op de site. Iedereen kan de site zien.</p>
+  </div>
+
   <div class="card" id="aanvraag">
     <h2>Een aanvraag doorsturen</h2>
     <p>Na een berekening zie je onder de uitkomst het blok <span class="knopnaam">Aanvraag doorsturen</span>. Hiermee stuur je de berekening per e-mail door naar jos.van.driesum@blinqx.tech.</p>
@@ -440,7 +470,7 @@
     </ul>
   </div>
 
-  <div class="voet">Hoort bij: <a href="index.html">ORV Premieberekening — Achmea GP14</a></div>
+  <div class="voet"><a href="index.html">Rekentool</a> · <a href="berekening.html">Zo werkt de berekening</a> · <a href="api.html">API voor andere partijen</a></div>
 </div>
 </body>
 </html>

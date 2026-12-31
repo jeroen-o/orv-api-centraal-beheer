@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API — ORV Premieberekening Achmea GP14</title>
+<meta name="claude:search" content="Documentatie van de ORV GP14-rekenbibliotheek voor andere partijen. Beschrijft hoe je een indicatieve ORV-premie berekent vanuit een eigen website of server, met de invoervelden, de uitkomst, voorbeelden in JavaScript en een proefscherm waarin je een JSON-verzoek direct kunt uitrekenen. Donkerblauw-oranje stijl.">
+<style>
+  :root{
+    --hb-navy:#14284b;
+    --hb-orange:#f39200;
+    --hb-bg:#f4f6f9;
+    --hb-card:#ffffff;
+    --hb-line:#dde3ec;
+    --hb-tekst:#22293a;
+    --hb-grijs:#5b6577;
+    --hb-groen:#1e8a5a;
+    --hb-rood:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--hb-bg);color:var(--hb-tekst);font-size:15.5px;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  header.hb{background:var(--hb-navy);color:#fff;border-radius:10px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header.hb h1{margin:0;font-size:21px;font-weight:600}
+  header.hb .sub{color:#c6d2e6;font-size:14px;margin-top:3px}
+  .terug{background:var(--hb-orange);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .card{background:var(--hb-card);border:1px solid var(--hb-line);border-radius:10px;padding:18px 22px;margin-top:16px}
+  .card h2{margin:0 0 12px;font-size:17px;color:var(--hb-navy);border-bottom:2px solid var(--hb-orange);padding-bottom:6px}
+  .card h3{margin:18px 0 6px;font-size:15.5px;color:var(--hb-navy)}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:22px}
+  li{margin-bottom:6px}
+  pre{background:#101c33;color:#e8eefb;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:6px 0 12px}
+  code{font-family:Consolas,"Courier New",monospace;font-size:.93em}
+  p code,li code,td code{background:#eef2f8;border-radius:4px;padding:1px 5px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th{background:var(--hb-navy);color:#fff;text-align:left;padding:8px 10px}
+  td{border-bottom:1px solid var(--hb-line);padding:8px 10px;vertical-align:top}
+  .tabelwrap{overflow-x:auto}
+  textarea{width:100%;min-height:270px;font-family:Consolas,"Courier New",monospace;font-size:13px;padding:10px;border:1px solid var(--hb-line);border-radius:8px;color:var(--hb-tekst);background:#fff;resize:vertical}
+  .knop{padding:10px 18px;border:0;border-radius:8px;background:var(--hb-orange);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .knop2{padding:9px 14px;border:1px solid var(--hb-navy);border-radius:8px;background:#fff;color:var(--hb-navy);font-size:14px;font-weight:600;cursor:pointer}
+  .proef{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .proef>*{min-width:0}
+  @media(max-width:760px){.proef{grid-template-columns:1fr}}
+  .let{background:#fff8ec;border:1px solid #f0d9ac;border-radius:8px;padding:14px 16px;color:#6b5312;margin-top:16px}
+  .voet{margin-top:12px;font-size:13px;color:var(--hb-grijs)}
+  a{color:var(--hb-navy)}
+  label{display:block;font-size:13px;font-weight:600;color:var(--hb-grijs);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hb">
+    <div>
+      <h1>API voor andere partijen</h1>
+      <div class="sub">Bereken een indicatieve ORV-premie vanuit je eigen website of systeem</div>
+    </div>
+    <a class="terug" href="index.html">Naar de rekentool</a>
+  </header>
+
+  <div class="card">
+    <h2>Wat is dit?</h2>
+    <p>Dit is een rekenbibliotheek: één JavaScript-bestand, <code>orv-gp14.js</code>. Je geeft de gegevens van de klant mee en je krijgt de premie terug. Het is dezelfde berekening als in de rekentool, met dezelfde tabellen (Achmea GP14, grondslagen <span class="versie">…</span>).</p>
+    <p>De bibliotheek rekent op de plek waar jij haar gebruikt: in de browser van je bezoeker of op je eigen server. Er gaan geen klantgegevens naar deze site. Er is geen sleutel of account nodig.</p>
+    <p>Deze site is een gewone website zonder server. Er is hier dus geen adres waar je een verzoek naartoe kunt sturen. Wil je toch een HTTP-API met JSON? Die start je zelf met het bestand <code>server.js</code>. Zie “Een eigen HTTP-API starten”.</p>
+  </div>
+
+  <div class="card">
+    <h2>Snel beginnen</h2>
+    <h3>In een webpagina</h3>
+<pre><code>&lt;script src="https://jeroen-o.github.io/orv-api-centraal-beheer/orv-gp14.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const uitkomst = ORVGP14.bereken({
+    aantalLevens: 1,
+    premievorm: "ZR",
+    ingangsdatum: "2027-01",
+    einddatum: "2057-01",
+    dekking: "gelijkblijvend",
+    verzekerden: [
+      { geboortedatum: "1990-01-01", roker: false, verzekerdBedrag: 250000 }
+    ]
+  });
+  if (uitkomst.ok) console.log(uitkomst.eersteMaandpremie);
+  else console.log(uitkomst.fouten);
+&lt;/script&gt;</code></pre>
+    <p>Het bestand is ongeveer 1 MB groot. Laad het daarom pas als je het nodig hebt. Wil je niet afhankelijk zijn van deze site? Download het bestand en zet het op je eigen server.</p>
+    <h3>Op een server met Node.js</h3>
+<pre><code>const ORVGP14 = require("./orv-gp14.js");
+const uitkomst = ORVGP14.bereken({ /* zelfde invoer als hierboven */ });</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Probeer het uit</h2>
+    <p>Pas de invoer aan en klik op “Bereken”. De berekening draait in je eigen browser.</p>
+    <div class="proef">
+      <div>
+        <label for="pInvoer">Invoer (JSON)</label>
+        <textarea id="pInvoer" spellcheck="false"></textarea>
+      </div>
+      <div>
+        <label for="pUit">Uitkomst</label>
+        <textarea id="pUit" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+      <button class="knop" id="pBereken">Bereken</button>
+      <button class="knop2" id="pVb1">Voorbeeld: 1 leven</button>
+      <button class="knop2" id="pVb2">Voorbeeld: 2 levens, dalend</button>
+      <button class="knop2" id="pTest">Zelftest</button>
+      <span id="pStatus" style="font-size:14px;font-weight:600"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>De invoer</h2>
+    <p><code>ORVGP14.bereken(invoer)</code> verwacht één object met deze velden:</p>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Veld</th><th>Soort</th><th>Uitleg</th></tr></thead>
+      <tbody>
+        <tr><td><code>aantalLevens</code></td><td>1 of 2</td><td>Het aantal verzekerden. Laat je dit weg, dan telt de bibliotheek het aantal verzekerden in de lijst.</td></tr>
+        <tr><td><code>premievorm</code></td><td>tekst</td><td><code>"ZR"</code> voor een vaste premie, <code>"LA"</code> voor een variabele premie.</td></tr>
+        <tr><td><code>ingangsdatum</code></td><td>tekst</td><td>De eerste maand van de verzekering, in de vorm <code>JJJJ-MM</code>.</td></tr>
+        <tr><td><code>einddatum</code></td><td>tekst</td><td>De maand waarin de verzekering stopt, in de vorm <code>JJJJ-MM</code>. Moet na de ingangsdatum liggen.</td></tr>
+        <tr><td><code>dekking</code></td><td>tekst</td><td><code>"gelijkblijvend"</code> of <code>"dalend"</code>. Geldt voor alle verzekerden.</td></tr>
+        <tr><td><code>annuiteitspercentage</code></td><td>getal</td><td>Alleen bij een dalende dekking. Procent per jaar, bijvoorbeeld <code>3.5</code>. Bij <code>0</code> daalt het bedrag lineair. Standaard 0.</td></tr>
+        <tr><td><code>verzekerden</code></td><td>lijst</td><td>Eén of twee verzekerden. Zie hieronder.</td></tr>
+        <tr><td><code>maandoverzicht</code></td><td>true / false</td><td>Bij <code>true</code> krijg je ook per maand het verzekerde bedrag en de premie. Standaard false.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Per verzekerde</h3>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Veld</th><th>Soort</th><th>Uitleg</th></tr></thead>
+      <tbody>
+        <tr><td><code>geboortedatum</code></td><td>tekst</td><td>In de vorm <code>JJJJ-MM-DD</code>.</td></tr>
+        <tr><td><code>roker</code></td><td>true / false</td><td>Rookt de verzekerde?</td></tr>
+        <tr><td><code>verzekerdBedrag</code></td><td>getal</td><td>Het verzekerde bedrag in euro’s bij de start. Meer dan 0 en maximaal 2.000.000.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>De uitkomst</h2>
+    <p>Je krijgt altijd een object terug met het veld <code>ok</code>.</p>
+    <h3>Gelukt: <code>ok</code> is true</h3>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Veld</th><th>Uitleg</th></tr></thead>
+      <tbody>
+        <tr><td><code>eersteMaandpremie</code></td><td>De premie in de eerste maand, in euro’s.</td></tr>
+        <tr><td><code>laatsteMaandpremie</code></td><td>De premie in de laatste maand waarin de klant betaalt.</td></tr>
+        <tr><td><code>premiesom</code></td><td>Alle maandpremies bij elkaar opgeteld.</td></tr>
+        <tr><td><code>duurMaanden</code></td><td>De looptijd van de verzekering in maanden.</td></tr>
+        <tr><td><code>premieduurMaanden</code></td><td>Het aantal maanden dat de klant premie betaalt.</td></tr>
+        <tr><td><code>inkortingMaanden</code></td><td>Het aantal maanden dat de klant korter betaalt dan de verzekering loopt.</td></tr>
+        <tr><td><code>laatstePremiemaand</code></td><td>De laatste maand waarin de klant premie betaalt, in de vorm <code>JJJJ-MM</code>.</td></tr>
+        <tr><td><code>tariefklasse</code></td><td><code>LAG</code>, <code>LAD</code>, <code>ZRG</code> of <code>ZRD</code>.</td></tr>
+        <tr><td><code>leeftijden</code></td><td>Per verzekerde de leeftijd op de ingangsdatum, in jaren en maanden.</td></tr>
+        <tr><td><code>maanden</code></td><td>Alleen bij <code>maandoverzicht: true</code>. Per maand: <code>maand</code>, <code>verzekerdBedrag1</code>, <code>verzekerdBedrag2</code> (bij 2 levens) en <code>premie</code>.</td></tr>
+        <tr><td><code>versie</code></td><td>De versie van het tarief waarmee is gerekend.</td></tr>
+        <tr><td><code>disclaimer</code></td><td>De tekst die je bij de uitkomst moet tonen.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Niet gelukt: <code>ok</code> is false</h3>
+    <p>Je krijgt het veld <code>fouten</code>: een lijst met meldingen in het Nederlands. Elke melding zegt welk veld niet klopt.</p>
+<pre><code>{ "ok": false, "fouten": ["einddatum: moet na de ingangsdatum liggen."] }</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Andere functies</h2>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Functie</th><th>Wat doet het?</th></tr></thead>
+      <tbody>
+        <tr><td><code>ORVGP14.zelftest()</code></td><td>Rekent de 41 testcases uit het Excel-bestand na. Geeft <code>{ ok, geslaagd, totaal, afwijkingen, versie }</code>. Gebruik dit om te controleren of de bibliotheek goed is geladen.</td></tr>
+        <tr><td><code>ORVGP14.versie</code></td><td>De versie van het tarief, bijvoorbeeld <code>"v025"</code>.</td></tr>
+        <tr><td><code>ORVGP14.disclaimer</code></td><td>De tekst die je bij de uitkomst moet tonen.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Een eigen HTTP-API starten</h2>
+    <p>Wil je vanuit een ander systeem een verzoek sturen en JSON terugkrijgen? Zet dan <code>orv-gp14.js</code> en <code>server.js</code> op een eigen server met Node.js. Beide bestanden staan in de <a href="https://github.com/jeroen-o/orv-api-centraal-beheer">GitHub-map van deze site</a>. Er zijn geen andere pakketten nodig.</p>
+<pre><code>node server.js          # luistert op poort 8080, of op de poort in PORT</code></pre>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Adres</th><th>Wat doet het?</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /bereken</code></td><td>Stuur de invoer als JSON. Je krijgt de uitkomst als JSON. Status 200 als het gelukt is, 422 bij een fout in de invoer, 400 als de invoer geen JSON is.</td></tr>
+        <tr><td><code>GET /zelftest</code></td><td>Rekent de testcases na.</td></tr>
+        <tr><td><code>GET /versie</code></td><td>Geeft de versie van het tarief en de disclaimer.</td></tr>
+      </tbody>
+    </table></div>
+<pre><code>curl -X POST http://localhost:8080/bereken \
+  -H "Content-Type: application/json" \
+  -d '{"premievorm":"ZR","ingangsdatum":"2027-01","einddatum":"2057-01",
+       "dekking":"gelijkblijvend",
+       "verzekerden":[{"geboortedatum":"1990-01-01","roker":false,"verzekerdBedrag":250000}]}'</code></pre>
+    <p>De server staat verzoeken vanaf elke website toe. Hij bewaart niets en schrijft geen invoer weg. Beveiliging, zoals een sleutel of een limiet op het aantal verzoeken, regel je zelf.</p>
+  </div>
+
+  <div class="let">
+    <b>Voorwaarden voor gebruik</b>
+    <ul style="margin-top:8px">
+      <li>De uitkomst is een <b>indicatie</b>. Het is geen offerte en geen advies. Toon altijd de tekst uit <code>disclaimer</code> bij de uitkomst.</li>
+      <li>De berekening komt uit een nagebouwd tariefmodel. Zodra de verzekeraar het tarief aanpast, klopt de uitkomst niet meer. Controleer het veld <code>versie</code>.</li>
+      <li>De bibliotheek controleert niet of de verzekeraar de klant accepteert. Denk aan leeftijdsgrenzen, een minimaal bedrag en de gezondheid van de klant.</li>
+      <li>Alleen de offerte en de polis van de verzekeraar tellen.</li>
+      <li>Je bent zelf verantwoordelijk voor hoe je de uitkomst aan klanten laat zien, en voor de regels die daarbij horen (Wft, AVG).</li>
+    </ul>
+  </div>
+
+  <div class="voet"><a href="index.html">Rekentool</a> · <a href="handleiding.html">Handleiding</a> · <a href="berekening.html">Zo werkt de berekening</a></div>
+</div>
+
+<script src="orv-gp14.js"></script>
+<script>
+(function(){
+  "use strict";
+  const vb1 = {
+    aantalLevens: 1, premievorm: "ZR", ingangsdatum: "2027-01", einddatum: "2057-01", dekking: "gelijkblijvend",
+    verzekerden: [{ geboortedatum: "1990-01-01", roker: false, verzekerdBedrag: 250000 }]
+  };
+  const vb2 = {
+    aantalLevens: 2, premievorm: "ZR", ingangsdatum: "2027-01", einddatum: "2057-01", dekking: "dalend", annuiteitspercentage: 3.5,
+    verzekerden: [
+      { geboortedatum: "1990-01-01", roker: false, verzekerdBedrag: 250000 },
+      { geboortedatum: "1992-06-15", roker: true, verzekerdBedrag: 250000 }
+    ]
+  };
+  const inv = document.getElementById('pInvoer'), uit = document.getElementById('pUit'), st = document.getElementById('pStatus');
+  const zet = (o) => { inv.value = JSON.stringify(o, null, 2); reken(); };
+  function toon(o, ok){ uit.value = JSON.stringify(o, null, 2); st.textContent = ok ? 'Gelukt' : 'Niet gelukt'; st.style.color = ok ? 'var(--hb-groen)' : 'var(--hb-rood)'; }
+  function reken(){
+    if(!window.ORVGP14){ toon({ ok:false, fouten:['De bibliotheek orv-gp14.js is niet geladen.'] }, false); return; }
+    let o;
+    try { o = JSON.parse(inv.value); }
+    catch(e){ toon({ ok:false, fouten:['De invoer is geen geldige JSON: ' + e.message] }, false); return; }
+    const r = ORVGP14.bereken(o);
+    toon(r, r.ok);
+  }
+  document.getElementById('pBereken').addEventListener('click', reken);
+  document.getElementById('pVb1').addEventListener('click', () => zet(vb1));
+  document.getElementById('pVb2').addEventListener('click', () => zet(vb2));
+  document.getElementById('pTest').addEventListener('click', () => { if(window.ORVGP14){ const r = ORVGP14.zelftest(); toon(r, r.ok); } });
+  if(window.ORVGP14) document.querySelectorAll('.versie').forEach(e => { e.textContent = ORVGP14.versie; });
+  zet(vb1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zo werkt de berekening — ORV Achmea GP14</title>
+<meta name="claude:search" content="Uitleg in eenvoudig Nederlands van hoe de ORV-rekentool de maandpremie berekent volgens het Achmea GP14-tariefmodel. Beschrijft stap voor stap de looptijd, het verzekerde bedrag per maand, de sterftekans, de kans op eerder stoppen, de kosten, de rente en de premie bij een vaste en een variabele premie. Donkerblauw-oranje stijl.">
+<style>
+  :root{
+    --hb-navy:#14284b;
+    --hb-orange:#f39200;
+    --hb-bg:#f4f6f9;
+    --hb-card:#ffffff;
+    --hb-line:#dde3ec;
+    --hb-tekst:#22293a;
+    --hb-grijs:#5b6577;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--hb-bg);color:var(--hb-tekst);font-size:16px;line-height:1.6}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+  header.hb{background:var(--hb-navy);color:#fff;border-radius:10px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header.hb h1{margin:0;font-size:21px;font-weight:600}
+  header.hb .sub{color:#c6d2e6;font-size:14px;margin-top:3px}
+  .terug{background:var(--hb-orange);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .card{background:var(--hb-card);border:1px solid var(--hb-line);border-radius:10px;padding:18px 22px;margin-top:16px}
+  .card h2{margin:0 0 12px;font-size:17px;color:var(--hb-navy);border-bottom:2px solid var(--hb-orange);padding-bottom:6px}
+  .card h2 .nr{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;background:var(--hb-navy);color:#fff;border-radius:50%;font-size:14px;margin-right:8px}
+  p{margin:0 0 10px}
+  ol,ul{margin:0 0 10px;padding-left:22px}
+  li{margin-bottom:6px}
+  .formule{background:#eef2f8;border:1px solid var(--hb-line);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;overflow-x:auto;white-space:pre-wrap}
+  .voorbeeld{background:#fff8ec;border:1px solid #f0d9ac;border-radius:8px;padding:10px 14px;margin:8px 0 12px;color:#5a4200;font-size:15px}
+  .excel{font-size:13.5px;color:var(--hb-grijs);margin-top:4px}
+  .let{background:#fff8ec;border:1px solid #f0d9ac;border-radius:8px;padding:14px 16px;color:#6b5312;margin-top:16px}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th{background:var(--hb-navy);color:#fff;text-align:left;padding:8px 10px}
+  td{border-bottom:1px solid var(--hb-line);padding:8px 10px;vertical-align:top}
+  .tabelwrap{overflow-x:auto}
+  .voet{margin-top:12px;font-size:13px;color:var(--hb-grijs)}
+  a{color:var(--hb-navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hb">
+    <div>
+      <h1>Zo werkt de berekening</h1>
+      <div class="sub">Hoe de rekentool van jouw invoer naar een maandpremie komt</div>
+    </div>
+    <a class="terug" href="index.html">Naar de rekentool</a>
+  </header>
+
+  <div class="card">
+    <h2>In het kort</h2>
+    <p>De rekentool is een kopie van het Excel-bestand van het tarief (Achmea GP14, versie v025). Elke formule uit Excel is één voor één overgezet naar de rekentool. De tabellen met getallen zijn uit Excel overgenomen.</p>
+    <p>De gedachte achter de premie is eenvoudig:</p>
+    <div class="formule">wat de klant betaalt  =  wat de verzekeraar verwacht uit te keren  +  de kosten</div>
+    <p>De tool rekent dit uit voor elke maand van de verzekering. Daarvoor zijn vier dingen nodig:</p>
+    <ul>
+      <li>het verzekerde bedrag in elke maand;</li>
+      <li>de kans dat de verzekerde in die maand overlijdt;</li>
+      <li>de kosten van de verzekeraar;</li>
+      <li>de rente, omdat geld van later nu minder waard is.</li>
+    </ul>
+    <p>Hieronder staan de stappen in de volgorde waarin de tool rekent. Bij elke stap staat ook op welk tabblad van Excel de stap staat. Moeilijke woorden staan in de <a href="handleiding.html#excel">handleiding</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">1</span>Looptijd en leeftijd bepalen</h2>
+    <p>De tool telt alles in maanden.</p>
+    <ul>
+      <li><b>Looptijd:</b> het aantal maanden tussen de ingangsdatum en de einddatum.</li>
+      <li><b>Leeftijd:</b> het aantal maanden tussen de geboortedatum en de ingangsdatum. Is de klant niet op de eerste dag van de maand geboren? Dan telt de tool één maand minder.</li>
+    </ul>
+    <div class="voorbeeld"><b>Voorbeeld:</b> de verzekering start in januari 2027 en stopt in januari 2057. De looptijd is 360 maanden. De klant is geboren op 1 januari 1990. De leeftijd bij de start is 444 maanden. Dat is 37 jaar.</div>
+    <div class="excel">In Excel: tabblad Invoer, hulpvelden.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">2</span>De klasse kiezen</h2>
+    <p>De tool kijkt naar twee keuzes: de premievorm (LA of ZR) en de dekking (gelijkblijvend of dalend). Samen geven die een klasse: LAG, LAD, ZRG of ZRD.</p>
+    <p>Elke klasse heeft eigen tabellen. De klasse bepaalt dus uit welke tabellen de tool de getallen haalt.</p>
+    <div class="excel">In Excel: tabblad Invoer, “Product dekking combinatie”.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">3</span>Kijken of de klant korter premie betaalt</h2>
+    <p>Bij een vaste premie (ZR) met een dalend bedrag betaalt de klant korter premie dan de verzekering loopt. Dit heet inkorting. Een tabel zegt bij elke looptijd hoeveel maanden korter.</p>
+    <p>De reden: aan het eind is het verzekerde bedrag heel laag. Een vaste premie zou dan te hoog zijn voor het kleine risico dat nog over is.</p>
+    <div class="voorbeeld"><b>Voorbeeld:</b> bij een looptijd van 30 jaar betaalt de klant 25 jaar premie. De laatste 5 jaar is de klant wel verzekerd, maar betaalt hij niets meer.</div>
+    <div class="excel">In Excel: tabblad Inkort.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">4</span>Het verzekerde bedrag per maand</h2>
+    <p><b>Gelijkblijvend:</b> het bedrag is elke maand hetzelfde.</p>
+    <p><b>Dalend:</b> het bedrag daalt zoals de schuld van een annuïteitenhypotheek. De tool rekent het jaarpercentage eerst om naar een maandpercentage:</p>
+    <div class="formule">maandrente = (1 + annuïteitspercentage) ^ (1/12) − 1</div>
+    <p>Daarna berekent de tool voor elke maand het bedrag dat nog over is:</p>
+    <div class="formule">bedrag in maand t = startbedrag × (1 − (1 + maandrente) ^ −(maanden die nog komen))
+                               ÷ (1 − (1 + maandrente) ^ −(alle maanden))</div>
+    <p>Is het percentage 0? Dan daalt het bedrag elke maand met hetzelfde bedrag. Dat is lineair dalend.</p>
+    <p>Het bedrag wordt afgerond op hele euro’s.</p>
+    <div class="excel">In Excel: tabbladen Sterfte_x en Sterfte_y, kolommen GKBO, DKBO en TKBO.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">5</span>De kans op overlijden per maand</h2>
+    <p>Dit is de belangrijkste stap. De tool begint met een landelijke tabel met sterftekansen (AG2022). Daarna past de tool die kans een paar keer aan.</p>
+    <ol>
+      <li><b>De basiskans opzoeken.</b> De tool zoekt de kans op bij de leeftijd van de klant in die maand en bij het kalenderjaar. Er zijn aparte tabellen voor mannen en vrouwen, en voor rokers en niet-rokers.</li>
+      <li><b>Rekening houden met de keuring.</b> Wie net een verzekering heeft gekregen, is meestal gezond. De kans is in de eerste jaren dus lager. Daarvoor is er de selectfactor. Die hangt af van de leeftijd bij de start en van het polisjaar.</li>
+      <li><b>Man en vrouw mengen.</b> De premie mag niet afhangen van het geslacht. De tool neemt daarom een vaste mix van de kans voor een man en de kans voor een vrouw. De manfactor zegt hoe groot het deel mannen is.</li>
+      <li><b>Drie factoren toepassen.</b> De tool vermenigvuldigt de kans met een factor voor de klasse, een factor voor de hoogte van het bedrag (de kapitaalfactor) en een margefactor.</li>
+      <li><b>Van jaar naar maand.</b> De tabellen geven een kans per jaar. De tool rekent die om naar een kans per maand.</li>
+    </ol>
+    <div class="formule">kans per jaar  = (manfactor × kans man + (1 − manfactor) × kans vrouw)
+                 × factor klasse × kapitaalfactor × margefactor
+
+kans per maand = 1 − (1 − kans per jaar) ^ (1/12)</div>
+    <p>De kapitaalfactor komt uit een tabel met grenzen, bijvoorbeeld € 200.000 en € 250.000. Ligt het bedrag van de klant tussen twee grenzen? Dan neemt de tool een waarde tussen de twee factoren in.</p>
+    <div class="excel">In Excel: tabbladen Sterfte_x, Sterfte_y en KF. Tabellen: q_…, RGF_…, MNF_…, PDF_…, KPF, MGN_… en MGR_….</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">6</span>Bij 2 levens: de twee kansen samenvoegen</h2>
+    <p>Bij 2 levens keert de verzekering uit als de eerste persoon overlijdt. De tool rekent daarom met drie gevallen per maand:</p>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Wat gebeurt er?</th><th>Hoe groot is de kans?</th><th>Welk bedrag keert uit?</th></tr></thead>
+      <tbody>
+        <tr><td>Alleen persoon 1 overlijdt</td><td>kans 1 × (1 − kans 2)</td><td>Het bedrag van persoon 1</td></tr>
+        <tr><td>Alleen persoon 2 overlijdt</td><td>(1 − kans 1) × kans 2</td><td>Het bedrag van persoon 2</td></tr>
+        <tr><td>Allebei overlijden</td><td>kans 1 × kans 2</td><td>Het hoogste van de twee bedragen</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:10px">De drie kansen samen zijn de kans dat de verzekering in die maand uitkeert. De tool berekent ook het bedrag dat dan gemiddeld wordt uitgekeerd.</p>
+    <div class="excel">In Excel: tabblad Sterfte_xy.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">7</span>De kans dat de klant eerder stopt</h2>
+    <p>Niet elke klant houdt de verzekering tot het eind. Sommige klanten zeggen de verzekering op. Dit heet verval.</p>
+    <p>De tool zoekt het vervalpercentage op in een tabel, bij de leeftijd en het polisjaar. Bij 2 levens telt het percentage zwaarder. Ook dit percentage rekent de tool om van jaar naar maand.</p>
+    <p>Verval telt alleen zolang de klant premie betaalt.</p>
+    <div class="excel">In Excel: tabblad Verval. Tabellen: VV_….</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">8</span>De kosten</h2>
+    <p>De verzekeraar maakt twee soorten kosten.</p>
+    <ul>
+      <li><b>Eerste kosten:</b> de kosten bij de start, zoals de keuring en de administratie. Het bedrag hangt af van de leeftijd en van de hoogte van het verzekerde bedrag. Bij 2 levens zijn de kosten per persoon lager.</li>
+      <li><b>Doorlopende kosten:</b> een bedrag per jaar, zolang de verzekering loopt. Dit bedrag stijgt elk jaar een beetje door inflatie. De tool verdeelt het over 12 maanden.</li>
+    </ul>
+    <div class="excel">In Excel: tabbladen EK en DK. Tabellen: EK_tab en DK_tab.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">9</span>De rente</h2>
+    <p>Een euro die de verzekeraar over 20 jaar moet betalen, is nu minder dan een euro waard. De verzekeraar krijgt in de tussentijd namelijk rente.</p>
+    <p>De tool zoekt daarom per kalenderjaar de rente op en rekent die om naar een maandrente. Met die rente rekent de tool elk bedrag uit de toekomst terug naar nu. Dit heet de contante waarde.</p>
+    <div class="formule">waarde nu = bedrag in maand t ÷ (1 + maandrente) ^ t</div>
+    <div class="excel">In Excel: tabblad INT, en op tabblad Reken de kolommen Intrest en At.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">10</span>Hoeveel verzekeringen lopen er nog?</h2>
+    <p>De tool doet alsof er één verzekering start. Elke maand gaat er een stukje af: het deel dat overlijdt en het deel dat stopt.</p>
+    <div class="formule">nog lopend in de volgende maand = nog lopend − deel overleden − deel gestopt</div>
+    <p>Zo weet de tool voor elke maand hoe groot de kans is dat de verzekering dan nog bestaat. Alleen dan betaalt de klant premie en maakt de verzekeraar kosten.</p>
+    <div class="excel">In Excel: tabblad Reken, kolommen lx, dx en vx.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">11</span>De premie berekenen</h2>
+    <p><b>Vaste premie (ZR).</b> De tool telt drie dingen bij elkaar op, alles teruggerekend naar nu:</p>
+    <ul>
+      <li>de verwachte uitkeringen: voor elke maand het bedrag × de kans op overlijden;</li>
+      <li>de doorlopende kosten;</li>
+      <li>de eerste kosten.</li>
+    </ul>
+    <p>Daarna deelt de tool dit door de waarde van “€ 1 premie per maand, zolang de klant betaalt”.</p>
+    <div class="formule">vaste maandpremie = (waarde uitkeringen + waarde doorlopende kosten + eerste kosten)
+                    ÷ waarde van € 1 premie per maand</div>
+    <p><b>Variabele premie (LA).</b> Hier betaalt de klant elke maand precies wat die maand kost:</p>
+    <ul>
+      <li>het risico van die maand: het bedrag × de kans op overlijden in die maand;</li>
+      <li>de doorlopende kosten van die maand;</li>
+      <li>een vast deel van de eerste kosten. De eerste kosten zijn gelijk verdeeld over alle maanden.</li>
+    </ul>
+    <p>De kans op overlijden stijgt als de klant ouder wordt. Daarom stijgt een variabele premie meestal ook. Bij een dalend bedrag kan de premie later weer dalen.</p>
+    <div class="excel">In Excel: tabblad Reken, bovenaan (BP) en de kolommen Recursie ZR en Recursie LA.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nr">12</span>Controleren en afronden</h2>
+    <p>De tool rekent daarna de hele verzekering nog een keer na, maand voor maand. Er komt premie en rente bij. Er gaan kosten en uitkeringen af. Aan het eind van de looptijd moet er precies € 0 over zijn. Is dat niet zo? Dan geeft de tool de melding “Recursie fout” en geen premie.</p>
+    <p>Als laatste rondt de tool elke maandpremie af op hele centen. De premiesom is de optelling van alle afgeronde maandpremies.</p>
+    <div class="excel">In Excel: tabblad Reken, “Controle (m/z 0)”.</div>
+  </div>
+
+  <div class="card">
+    <h2>Hoe weten we dat de tool goed rekent?</h2>
+    <p>In het Excel-bestand staan 41 testcases met de premie die Excel uitrekent. De tool rekent dezelfde 41 voorbeelden na. De uitkomsten moeten tot op de cent gelijk zijn.</p>
+    <p>Je kunt dit zelf zien. Klik onderaan de rekentool op “Zelftest: toon de 41 testcases”. Meer uitleg staat in de <a href="handleiding.html#testcases">handleiding</a>.</p>
+    <p>Er is één ding dat de test niet laat zien: of het Excel-bestand nog het nieuwste tarief is. Komt er een nieuw tarief? Dan moeten de tabellen in de tool worden bijgewerkt.</p>
+  </div>
+
+  <div class="let">
+    <b>Belangrijk om te weten</b>
+    <ul style="margin-top:8px">
+      <li>De uitkomst is een schatting. Het is geen offerte en geen advies.</li>
+      <li>De tool houdt geen rekening met de gezondheid van de klant. De verzekeraar kan na de gezondheidsvragen een hogere premie vragen of de klant afwijzen.</li>
+      <li>Alleen de offerte en de polis van de verzekeraar tellen.</li>
+    </ul>
+  </div>
+
+  <div class="voet"><a href="index.html">Rekentool</a> · <a href="handleiding.html">Handleiding</a></div>
+</div>
+</body>
+</html>
