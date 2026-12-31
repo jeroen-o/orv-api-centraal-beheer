@@ -171,11 +171,25 @@ const uitkomst = ORVGP14.bereken({ /* zelfde invoer als hierboven */ });</code><
     <div class="tabelwrap"><table>
       <thead><tr><th>Functie</th><th>Wat doet het?</th></tr></thead>
       <tbody>
-        <tr><td><code>ORVGP14.zelftest()</code></td><td>Rekent de 41 testcases uit het Excel-bestand na. Geeft <code>{ ok, geslaagd, totaal, afwijkingen, versie }</code>. Gebruik dit om te controleren of de bibliotheek goed is geladen.</td></tr>
+        <tr><td><code>ORVGP14.zelftest()</code></td><td>Rekent de 41 testcases uit het Excel-bestand na. Geeft <code>{ ok, geslaagd, totaal, afwijkingen, versie }</code>. Gebruik dit om te controleren of de bibliotheek goed is geladen. De testcases zelf bekijk je via <a href="#zelftest">de links hieronder</a>.</td></tr>
         <tr><td><code>ORVGP14.versie</code></td><td>De versie van het tarief, bijvoorbeeld <code>"v025"</code>.</td></tr>
         <tr><td><code>ORVGP14.disclaimer</code></td><td>De tekst die je bij de uitkomst moet tonen.</td></tr>
       </tbody>
     </table></div>
+  </div>
+
+  <div class="card" id="zelftest">
+    <h2>De 41 testcases bekijken</h2>
+    <p>Wil je zien waarmee de berekening is gecontroleerd? De 41 testcases uit het Excel-bestand staan op de site. Per testcase zie je de invoer, de uitkomst van Excel en de uitkomst van de rekentool.</p>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Wat wil je zien?</th><th>Adres</th></tr></thead>
+      <tbody>
+        <tr><td>Alle 41 testcases</td><td><a href="zelftest.html">https://jeroen-o.github.io/orv-api-centraal-beheer/zelftest.html</a></td></tr>
+        <tr><td>Eén testcase, bijvoorbeeld nummer 12</td><td><a href="index.html#test-12">https://jeroen-o.github.io/orv-api-centraal-beheer/index.html#test-12</a></td></tr>
+        <tr><td>Uitleg van de kolommen</td><td><a href="handleiding.html#testcases">https://jeroen-o.github.io/orv-api-centraal-beheer/handleiding.html#testcases</a></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:10px">Voor een andere testcase vervang je 12 door een nummer van 1 tot en met 41. In je eigen code reken je dezelfde testcases na met <code>ORVGP14.zelftest()</code>.</p>
   </div>
 
   <div class="card">
@@ -209,7 +223,7 @@ const uitkomst = ORVGP14.bereken({ /* zelfde invoer als hierboven */ });</code><
     </ul>
   </div>
 
-  <div class="voet"><a href="index.html">Rekentool</a> · <a href="handleiding.html">Handleiding</a> · <a href="berekening.html">Zo werkt de berekening</a></div>
+  <div class="voet"><a href="index.html">Rekentool</a> · <a href="zelftest.html">Zelftest (41 testcases)</a> · <a href="handleiding.html">Handleiding</a> · <a href="berekening.html">Zo werkt de berekening</a></div>
 </div>
 
 <script src="orv-gp14.js"></script>
